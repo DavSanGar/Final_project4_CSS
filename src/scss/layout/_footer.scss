@@ -1,0 +1,222 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as *;
+
+.footer {
+  width: 100%;
+  background-color: v.$color-grey;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  & .contact h2 {
+    font-size: 40px;
+    font-weight: 700;
+    width: 343px;
+    height: 40px;
+    margin-top: 60px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+  }
+  & .contact p {
+    width: 343px;
+    height: 78px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+@include breakpoint(tablet) {
+  .footer {
+    width: 100%;
+    height: 50.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    & .contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 445px;
+      height: 176px;
+      text-align: center;
+      align-items: center;
+      margin-bottom: 48px;
+      & h2 {
+        margin-top: 0;
+        width: 270px;
+        height: 72px;
+        font-size: 72px;
+        font-weight: 700;
+      }
+      & p {
+        margin: 0;
+        width: 445px;
+        height: 84px;
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+    background-image: url(/src/assets/img/oval-multiple.png);
+    background-repeat: no-repeat;
+    background-size: 60%;
+    background-position: -300px 500px;
+  }
+}
+
+@include breakpoint(desktop) {
+  .footer {
+    width: 100%;
+    margin-top: 139px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-image: url(/src/assets/img/oval-multiple.png);
+    background-repeat: no-repeat;
+    background-position: -25% 55%;
+    background-size: 40%;
+    & .contact {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      width: 445px;
+      height: 208px;
+      gap: 36px;
+      margin-left: 170px;
+      & h2 {
+        width: 330px;
+        height: 88px;
+        font-size: 88px;
+        font-weight: 700;
+      }
+      & p {
+        width: 445px;
+        height: 84px;
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.form {
+  width: 343px;
+  height: 327px;
+  z-index: 10;
+  @include breakpoint(tablet) {
+    width: 445px;
+    height: 327px;
+  }
+  @include breakpoint(desktop) {
+    width: 445px;
+    height: 327px;
+    margin-right: 165px;
+    margin-top: 84px;
+  }
+}
+
+.i-nombre {
+  margin-bottom: 32px;
+  @include style-input;
+  @include breakpoint(tablet) {
+    width: 445px;
+  }
+}
+
+.i-mail {
+  margin-bottom: 32px;
+  @include style-input;
+  &:user-invalid {
+    border: 1px solid #ff4d4d;
+  }
+  @include breakpoint(tablet) {
+    width: 445px;
+  }
+}
+
+.i-message {
+  margin-bottom: 32px;
+  @include style-input-message;
+  @include breakpoint(tablet) {
+    width: 445px;
+    height: 107px;
+    @include style-input-message-tablet;
+  }
+}
+
+.send {
+  @include a();
+  background-color: v.$color-grey;
+  color: v.$color-white;
+  border: 0;
+  right: -110px;
+  &:hover {
+    color: v.$color-green;
+  }
+  @include breakpoint(tablet) {
+    display: block;
+    justify-self: end;
+    margin-right: 100px;
+    margin-top: 32px;
+  }
+  @include breakpoint(desktop) {
+    margin-left: 220px;
+    margin-top: 32px;
+  }
+}
+
+.line-div {
+  width: 343px;
+  margin-top: 87px;
+  @include breakpoint(tablet) {
+    width: 708px;
+    margin-top: 92px;
+  }
+  @include breakpoint(desktop) {
+    width: 1110px;
+    margin: auto;
+    margin-top: 92px;
+  }
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  width: 154px;
+  height: 72px;
+  gap: 20px;
+  margin-top: 39px;
+  padding-bottom: 60px;
+  & .ul-flogo {
+    @include reset-list();
+  }
+  & .ul-flogos {
+    @include reset-list();
+    display: flex;
+    gap: 26px;
+    & img:hover {
+      filter: v.$color-img-filter-green;
+    }
+  }
+  @include breakpoint(tablet) {
+    width: 708.5px;
+    height: 32px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  @include breakpoint(desktop) {
+    width: 1110px;
+    height: 32px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: auto;
+    margin-top: 47px;
+  }
+}

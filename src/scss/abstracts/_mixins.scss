@@ -1,0 +1,150 @@
+@use "../abstracts/variables" as v;
+
+@mixin breakpoint($bp) {
+  @if $bp == desktop {
+    @media (min-width: v.$bp-desktop) {
+      @content;
+    }
+  } @else if $bp == tablet {
+    @media (min-width: v.$bp-tablet) {
+      @content;
+    }
+  } @else if $bp == mobile {
+    @media (min-width: v.$bp-mobile) {
+      @content;
+    }
+  }
+}
+
+@mixin reset-list() {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin a() {
+  position: relative;
+  text-decoration: none;
+  color: v.$color-white;
+  padding-bottom: 0.63rem;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-image: url(/src/assets/img/Rectangle.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: translateY(5px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    pointer-events: none;
+  }
+  &:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@mixin style-input() {
+  width: 21.44rem;
+  height: 2.69rem;
+  font-size: 1rem;
+  font-weight: 500;
+  box-sizing: border-box;
+  background-color: v.$color-grey;
+  color: v.$color-white;
+  padding-bottom: 1.25rem;
+  border: 0;
+  background-image: url(/src/assets/img/line-division.png);
+  background-repeat: no-repeat;
+  background-size: 100%;
+  background-position: left 0px bottom 0;
+  &::placeholder {
+    color: v.$color-white;
+    transition: opacity 0.3s ease;
+    vertical-align: top;
+  }
+  &:focus {
+    color: v.$color-white;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1.25rem;
+    &::placeholder {
+      opacity: 0.2;
+      color: v.$color-white;
+    }
+  }
+}
+
+@mixin style-input-message() {
+  width: 21.44rem;
+  height: 6.69rem;
+  font-size: 1rem;
+  font-weight: 500;
+  box-sizing: border-box;
+  background-color: v.$color-grey;
+  color: v.$color-white;
+  padding-bottom: 5rem;
+  border: 0;
+  background-image:
+    url(/src/assets/img/line-division.png),
+    url(/src/assets/img/oval-multiple.png);
+  background-repeat: no-repeat no-repeat;
+  background-size: 100%, 75%;
+  background-position:
+    left 0 bottom 0,
+    left -6.25rem bottom -0.5rem;
+  &::placeholder {
+    color: v.$color-white;
+    transition: opacity 0.3s ease;
+    vertical-align: top;
+  }
+  &:focus {
+    color: v.$color-white;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1.25rem;
+    &::placeholder {
+      opacity: 0.2;
+    }
+  }
+}
+
+@mixin style-input-message-tablet() {
+  width: 27.8rem;
+  height: 6.69rem;
+  font-size: 1rem;
+  font-weight: 500;
+  box-sizing: border-box;
+  background-color: v.$color-grey;
+  color: v.$color-white;
+  padding-bottom: 5rem;
+  border: 0;
+  background-image: url(/src/assets/img/line-division.png);
+  background-repeat: no-repeat;
+  background-size: 100%;
+  background-position: left 0 bottom 0;
+  &::placeholder {
+    color: v.$color-white;
+    transition: opacity 0.3s ease;
+    vertical-align: top;
+  }
+  &:focus {
+    color: v.$color-white;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1.25rem;
+    &::placeholder {
+      opacity: 0.2;
+    }
+  }
+}
+
+a,
+button {
+  cursor: url("/src/assets/img/Pointer.png"), pointer;
+}

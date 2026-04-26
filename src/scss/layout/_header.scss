@@ -1,0 +1,352 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as *;
+
+.header {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  & .initial {
+    display: flex;
+    width: 174px;
+    height: 383px;
+    box-sizing: border-box;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top, v.$color-grey 95%, v.$color-black 100%);
+    & .oval {
+      position: absolute;
+      transform: translate(-13.4rem);
+      top: 10rem;
+    }
+    & .circle {
+      position: absolute;
+      transform: translate(12.1rem);
+      top: 17.5rem;
+    }
+    & .logo {
+      padding-top: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    & .ul-icons {
+      @include reset-list();
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 1.25rem;
+      gap: 1.3rem;
+      align-items: center;
+      justify-content: center;
+      & li img {
+        width: 1.25rem;
+        &:hover {
+          filter: v.$color-img-filter-green;
+        }
+      }
+    }
+
+    & .fotop {
+      width: 174px;
+      opacity: 0.99;
+      margin-top: 5.63rem;
+    }
+  }
+
+  .div-header2 {
+    width: 95%;
+    max-width: 375px;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    & .ul-header2 {
+      @include reset-list();
+      width: 100%;
+      margin: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      & .li-h1 {
+        width: 100%;
+        box-sizing: border-box;
+        & h1 {
+          width: 100%;
+          margin: 0;
+          text-align: center;
+          font-size: 2.5rem;
+          background-image: url(/src/assets/img/Rectangle.png);
+          background-repeat: no-repeat;
+          background-position: 70% 100%;
+          background-size: 65%;
+        }
+      }
+      & .li-p1 {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 1.5rem;
+        text-align: center;
+      }
+      & .li-contact {
+        margin-top: 2.13rem;
+        padding-bottom: 5rem;
+        & a {
+          @include a();
+        }
+      }
+    }
+  }
+}
+//*DE AQUI PARA ARRIBA NO TOCAR NADA. VERSIÓN MOVIL OK *//
+
+//*DE AQUI PARA ARRIBA NO TOCAR NADA. VERSIÓN TABLET OK *//
+@include breakpoint(tablet) {
+  .header {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1.6rem;
+    & .initial {
+      display: flex;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      background-image: none;
+      & .div-header {
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-left: auto;
+        margin-right: auto;
+        width: 95%;
+        position: relative;
+        margin-top: -24rem;
+        & .logo {
+          width: 10.75rem;
+          font-size: 2rem;
+          font-weight: 700;
+          margin: 0;
+          & h1 {
+            margin: 0;
+            flex-shrink: 0;
+          }
+        }
+        & .ul-icons {
+          @include reset-list();
+          display: flex;
+          flex-direction: row;
+          width: 12rem;
+          height: 1.6rem;
+          gap: 2rem;
+        }
+      }
+      & .oval {
+        position: absolute;
+        margin-top: -5.3rem;
+        margin-left: -15.6rem;
+      }
+
+      & .fotop {
+        position: absolute;
+        width: 20.13rem;
+        padding-top: 10rem;
+        left: 26.5rem;
+        object-position: center;
+        z-index: -1;
+        background: v.$color-grey;
+        background-size: contain;
+      }
+
+      & .circle {
+        position: absolute;
+        right: 6.25rem;
+        top: 25.6rem;
+      }
+    }
+
+    .div-header2 {
+      position: absolute;
+      width: 70%;
+
+      & .ul-header2 {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        width: 100%;
+        top: 14.5rem;
+        left: -2rem;
+        & .li-h1 {
+          position: absolute;
+          display: flex;
+          justify-content: flex-start;
+          width: 27.8rem;
+          margin: 0;
+          box-sizing: border-box;
+          bottom: 6.25rem;
+          left: -8.75rem;
+
+          & h1 {
+            width: 100%;
+            font-size: 72px;
+            font-weight: 700;
+            text-align: left;
+            letter-spacing: -2.05px;
+            background-image: url(/src/assets/img/Rectangle.png);
+            background-repeat: no-repeat;
+            background-position: 0% 98%;
+            background-size: 90%;
+            line-height: 1;
+            & .span1 {
+              display: block;
+            }
+            & .span2 {
+              display: inline-block;
+            }
+          }
+        }
+      }
+      & .li-p1 {
+        position: absolute;
+        width: 100%;
+        font-size: 18px;
+        font-weight: 500;
+        text-align: start;
+        bottom: -2rem;
+        left: -8.75rem;
+      }
+      & .li-contact {
+        position: absolute;
+        top: 0;
+        left: -8.75rem;
+        & a {
+          text-decoration: none;
+          color: v.$color-white;
+        }
+      }
+    }
+  }
+}
+
+@include breakpoint(desktop) {
+  .header {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1.6rem;
+    & .initial {
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      & .oval {
+        position: absolute;
+        left: 27rem;
+      }
+      & .circle {
+        position: absolute;
+        left: 40rem;
+        top: 23.1rem;
+      }
+      & .div-header {
+        width: 75%;
+        display: flex;
+        flex-direction: row;
+        box-sizing: border-box;
+        justify-content: space-between;
+      }
+      & .fotop {
+        position: absolute;
+        left: 56.25rem;
+      }
+    }
+
+    .div-header2 {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 30rem;
+      & .ul-header2 {
+        width: 100%;
+        gap: 2rem;
+        left: -10rem;
+        top: -1.56rem;
+        & .li-h1 {
+          width: 715px;
+          height: 11rem;
+          top: 8.2rem;
+          margin: 0;
+          & h1 {
+            width: 100%;
+            font-size: 88px;
+            font-weight: 700;
+            letter-spacing: -2.05px;
+            background-image: url(/src/assets/img/Rectangle.png);
+            background-repeat: no-repeat;
+            background-position: 65% 100%;
+            background-size: 70%;
+            line-height: 1;
+            & .span1 {
+              display: inline-block;
+            }
+            & .span2 {
+              display: inline-block;
+            }
+            & .span3 {
+              display: inline;
+            }
+            & .span4 {
+              display: inline;
+            }
+          }
+        }
+        & .li-p1 {
+          position: absolute;
+          top: 26.25rem;
+          left: -8.75rem;
+          text-align: left;
+          & p {
+            font-size: 18px;
+            font-weight: 500;
+          }
+        }
+        & .li-contact {
+          position: absolute;
+          top: 28.1rem;
+          margin-bottom: 0;
+          padding-bottom: 0;
+        }
+      }
+      & .li-p1 {
+        width: 343px;
+        height: 78px;
+        align-self: center;
+        margin: 0;
+        margin-top: 20px;
+        text-align: center;
+        & p {
+          line-height: 26px;
+        }
+      }
+      & .li-contact {
+        width: 120px;
+        height: 38px;
+        margin-top: 24px;
+        margin-bottom: 80px;
+        & a {
+          @include a();
+        }
+      }
+    }
+  }
+}
